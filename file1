@@ -1,62 +1,142 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Create Bill</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body class="container mt-4">
+[4:51 pm, 07/05/2026] Vanhitha: !DOCTYPE html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Dashboard Layout</title>
+ <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
 
-  <h3>Create Invoice</h3>
+<div class="layout">
 
-  <form id="billForm">
-    <div class="mb-3">
-      <label>Customer Name</label>
-      <input type="text" class="form-control" id="customer" required>
-    </div>
+ <!-- SIDEBAR -->
+ <aside class="sidebar">
+ <div class="logo">A</div>
 
-    <div class="mb-3">
-      <label>Product</label>
-      <input type="text" class="form-control" id="product" required>
-    </div>
+ <ul class="menu">
+ <li>🏠 Home</li>
+ <li>📊 Dashboard</li>
+ <li>⚙️ Settings</li>
+ <li>📁 Projects</li>
+ </ul>
+ </aside>
 
-    <div class="mb-3">
-      <label>Price</label>
-      <input type="number" class="form-control" id="price" required>
-    </div>
+ <!-- MAIN AREA -->
+ <div class="main">
 
-    <div class="mb-3">
-      <label>Quantity</label>
-      <input type="number" class="form-control" id="qty" required>
-    </div>
+ <!-- HEADER -->
+ <header class="header">
+ My Website Header
+ </header>
 
-    <button type="button" class="btn btn-primary" onclick="generateBill()">Generate Bill</button>
-  </form>
+ <!-- CONTENT -->
+ <section class="content">
+ <h1>Welcome</h1>
+ <p>This is a sample dashboard layout.</p>
 
-  <hr>
+ <div class="card">Card 1</div>
+ <div class="card">Card 2</div>
+ <div class="card">Card 3</div>
 
-  <h4>Invoice</h4>
-  <div id="invoice"></div>
+ </section>
 
-  <script>
-    function generateBill() {
-      let customer = document.getElementById("customer").value;
-      let product = document.getElementById("product").value;
-      let price = document.getElementById("price").value;
-      let qty = document.getElementById("qty").value;
+ </div>
 
-      let total = price * qty;
-
-      document.getElementById("invoice").innerHTML = `
-        <div class="card p-3">
-          <h5>Customer: ${customer}</h5>
-          <p>Product: ${product}</p>
-          <p>Price: ₹${price}</p>
-          <p>Quantity: ${qty}</p>
-          <h4>Total: ₹${total}</h4>
-        </div>
-      `;
-    }
-  </script>
+</div>
 
 </body>
-</html>
+ </html>
+[4:51 pm, 07/05/2026] Vanhitha: /* RESET */
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+/* PAGE */
+ html, body {
+ height: 100%;
+ font-family: Arial, sans-serif;
+ overflow: hidden; /* prevents full page scroll */
+ }
+
+/* MAIN LAYOUT */
+ .layout {
+ display: flex;
+ height: 100dvh;
+ width: 100%;
+ }
+
+/* SIDEBAR */
+ .sidebar {
+ width: 250px;
+ background: #0f1e67;
+ color: white;
+ padding: 20px;
+ display: flex;
+ flex-direction: column;
+ }
+
+.logo {
+ width: 60px;
+ height: 60px;
+ background: white;
+ color: #0f1e67;
+ border-radius: 50%;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ font-size: 24px;
+ margin-bottom: 30px;
+ }
+
+.menu {
+ list-style: none;
+ }
+
+.menu li {
+ padding: 12px;
+ margin-bottom: 10px;
+ cursor: pointer;
+ border-radius: 6px;
+ }
+
+.menu li:hover {
+ background: #4c8ed9;
+ }
+
+/* MAIN */
+ .main {
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ min-height: 0;
+ }
+
+/* HEADER */
+ .header {
+ height: 70px;
+ background: #eee;
+ display: flex;
+ align-items: center;
+ padding: 0 20px;
+ flex-shrink: 0;
+ }
+
+/* CONTENT */
+ .content {
+ flex: 1;
+ overflow-y: auto;
+ padding: 20px;
+ background: #f5f5f5;
+ min-height: 0;
+ }
+
+/* CARDS */
+ .card {
+ background: white;
+ padding: 20px;
+ margin-top: 15px;
+ border-radius: 8px;
+ }
